@@ -1,0 +1,421 @@
+/* ===== PAGE HEADER ===== */
+.pageHeader {
+  min-height: 40vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px 40px 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.headerOrb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(123, 63, 212, 0.3) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.headerContent { position: relative; z-index: 1; }
+
+.pageTitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  margin: 16px 0;
+  color: white;
+}
+
+.pageSubtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.05rem;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ===== FILTER TABS ===== */
+.filterTabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.filterTab {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filterTab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.filterTab.activeTab {
+  background: linear-gradient(135deg, #7B3FD4, #FF6B2B);
+  border-color: transparent;
+  color: white;
+}
+
+.count {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.88rem;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.count i { font-size: 1rem; }
+
+/* ===== GALLERY GRID ===== */
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* ===== GALLERY CARD ===== */
+.galleryCard {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: fadeInUp 0.6s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.galleryCard:hover {
+  transform: translateY(-8px);
+  border-color: rgba(123, 63, 212, 0.4);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Card Visual */
+.cardVisual {
+  position: relative;
+  height: 200px;
+  background: rgba(10, 6, 30, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.galleryCard:hover .cardImage {
+  transform: scale(1.08);
+}
+
+.cardIconBadge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(10, 6, 20, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: transform 0.3s ease;
+}
+
+.galleryCard:hover .cardIconBadge {
+  transform: translateY(-2px);
+}
+
+.cardIconBadge i {
+  font-size: 1.2rem;
+  color: var(--card-color);
+  filter: brightness(1.3);
+}
+
+.lightboxImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardVisual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, var(--card-color) 0%, transparent 70%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.cardVisual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+}
+
+.cardIconWrap {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.galleryCard:hover .cardIconWrap { transform: scale(1.1) rotate(-5deg); }
+
+.cardIconWrap i {
+  font-size: 2.5rem;
+  color: var(--card-color);
+  filter: brightness(1.5);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 3, 20, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.galleryCard:hover .cardOverlay { opacity: 1; }
+
+.viewBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.viewBtn i { font-size: 1.1rem; }
+
+/* Card Info */
+.cardInfo {
+  padding: 18px 20px;
+}
+
+.cardCategory {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--card-color);
+  margin-bottom: 8px;
+  filter: brightness(1.3);
+}
+
+.cardCategory i { font-size: 0.9rem; }
+
+.cardTitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.cardDesc {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.cardTags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  padding: 3px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-family: 'Outfit', sans-serif;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== LIGHTBOX ===== */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.lightbox {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(15, 8, 35, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  overflow: hidden;
+  animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.lightboxClose:hover { background: rgba(239, 68, 68, 0.3); }
+
+.lightboxVisual {
+  height: 220px;
+  background: rgba(10, 6, 30, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.lightboxVisual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, var(--card-color) 0%, transparent 70%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.lightboxIcon {
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.lightboxIcon i {
+  font-size: 3rem;
+  color: var(--card-color);
+  filter: brightness(1.5);
+}
+
+.lightboxContent { padding: 28px 32px; }
+
+.lightboxTitle {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+  margin: 10px 0 12px;
+}
+
+.lightboxDesc {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .galleryGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .pageHeader { padding: 120px 20px 40px; }
+  .galleryGrid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .filterTabs { gap: 8px; }
+}
+
+@media (max-width: 540px) {
+  .galleryGrid { grid-template-columns: 1fr; }
+  .lightboxContent { padding: 20px; }
+  .lightboxTitle { font-size: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .filterTab { padding: 7px 14px; font-size: 0.8rem; }
+}
