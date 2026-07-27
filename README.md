@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Event Registration System
 
-## Getting Started
+A full-stack, modern event registration platform built with Next.js, React, and MongoDB. This application provides a comprehensive solution for managing events, handling user registrations, and showcasing event galleries.
 
-First, run the development server:
+## 🌟 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Event Management**: View and list upcoming events with detailed descriptions and dates.
+- **User Registration**: Easy-to-use registration forms for users to sign up for events.
+- **Admin Dashboard**: A dedicated admin panel to manage events, registrations, and user inquiries.
+- **Authentication**: Secure JWT-based authentication for admin routes using `jose` and `bcryptjs`.
+- **Contact Form**: Integrated contact functionality to allow users to send inquiries.
+- **Event Gallery**: A showcase of past events and memorable moments.
+- **Responsive Design**: Beautiful and responsive UI built with pure CSS modules.
+
+## 🛠️ Tech Stack
+
+- **Frontend**: Next.js 16.2, React 19, CSS Modules
+- **Backend**: Next.js API Routes (App Router)
+- **Database**: MongoDB with Mongoose
+- **Authentication**: JWT (`jose`), Password Hashing (`bcryptjs`)
+
+## 📂 Project Structure
+
+```text
+├── app/                  # Next.js App Router pages and API routes
+│   ├── admin/            # Admin dashboard and management pages
+│   ├── api/              # Backend API endpoints
+│   ├── contact/          # Contact page
+│   ├── events/           # Events listing and details
+│   ├── gallery/          # Image gallery
+│   └── register/         # Event registration pages
+├── components/           # Reusable UI components (Navbar, Footer, EventCard, etc.)
+├── lib/                  # Utility functions, database connection, and auth logic
+│   └── models/           # Mongoose schemas (Event, Registration, Contact)
+├── public/               # Static assets (images, fonts, etc.)
+└── .env.local            # Environment variables (not tracked in git)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Getting Started
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Prerequisites
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js (v18 or higher recommended)
+- MongoDB Database (Local or MongoDB Atlas)
 
-## Learn More
+### Installation
 
-To learn more about Next.js, take a look at the following resources:
+1. **Clone the repository** (if applicable):
+   ```bash
+   git clone <repository-url>
+   cd event-registration-system
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Set up Environment Variables**:
+   Create a `.env.local` file in the root directory and configure the following variables:
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   JWT_SECRET=your_jwt_secret_key
+   # Add any other required environment variables
+   ```
 
-## Deploy on Vercel
+4. **Run the Development Server**:
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. **Open the Application**:
+   Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📜 Scripts
+
+- `npm run dev`: Starts the development server.
+- `npm run build`: Builds the application for production.
+- `npm run start`: Starts the production server.
+- `npm run lint`: Runs ESLint to catch and fix issues.
